@@ -132,6 +132,6 @@ fix(data): order_items 수량 음수 데이터 수정
 
 ### 흐름
 
-1. 최신 `main`에서 `feature/<목표>`를 만든다.
+1. 최신 `main`에서 로컬 브랜치 `feature/<목표>`를 만들고(`git switch -c`), `git push -u origin feature/<목표>`로 원격에 올려 추적을 연결한다.
 2. 작업을 커밋하고 `main`으로 PR을 연다. 사용자가 검토 후 병합한다.
 3. 병합한 feature 브랜치는 삭제한다.
