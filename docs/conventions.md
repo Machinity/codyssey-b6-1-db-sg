@@ -14,7 +14,7 @@
 | 제약조건 이름 | 접두어를 붙여 명시 | 에러 메시지에서 어떤 제약인지 바로 보임 |
 | 시간 컬럼 | 모든 테이블에 `created_at`, `updated_at` | 데이터 변경 추적의 최소 단위 |
 | 커밋 | Conventional Commits (영문 타입 + 한국어 설명) | 업계 표준, 이력 검색이 쉬움 |
-| 브랜치 | Git Flow + `feature/stage<N>-<목표>` | 단계 번호와 목표가 이름만으로 보이고, `main`은 완성본만 유지 |
+| 브랜치 | `main` + `feature/<목표>` | 과제용이라 단순하게, 목표가 이름만으로 보임 |
 
 ## 2. 네이밍
 
@@ -100,46 +100,38 @@ docs(requirements): 시나리오 2-1 DB 접점 정리
 fix(data): order_items 수량 음수 데이터 수정
 ```
 
-## 6. 브랜치 전략 (Git Flow)
+## 6. 브랜치 전략
 
-1단계(2026-12-12)에 추가한 규칙입니다.
+1단계(2026-12-12)에 추가, 2026-12-17 수정한 규칙입니다.
+배포하는 서비스가 아닌 과제 제출물이므로 Git Flow의 `develop`, `release`, `hotfix`는 쓰지 않고 **`main`과 `feature` 두 종류만** 씁니다.
 
 ### 브랜치 종류
 
 | 브랜치 | 갈라지는 곳 → 합치는 곳 | 용도 |
 |---|---|---|
-| `main` | — | 제출 가능한 완성본만. 직접 커밋 금지 |
-| `develop` | `main` → `main` (release 경유) | 다음 제출본을 모으는 통합 브랜치. 단계 PR은 여기로 |
-| `feature/*` | `develop` → `develop` | 단계 하나, 또는 단계 안의 작업 하나 |
-| `release/*` | `develop` → `main` + `develop` | 제출 전 마무리(README 정리, 최종 검증) |
-| `hotfix/*` | `main` → `main` + `develop` | 제출본의 긴급 수정 |
+| `main` | — | 검토를 마친 결과물만. 직접 커밋 금지 |
+| `feature/*` | `main` → `main` (PR) | 단계 하나, 또는 단계 안의 작업 하나 |
 
 ### 이름 규칙
 
-| 종류 | 형식 | 예시 |
-|---|---|---|
-| 단계 작업 | `feature/stage<N>-<목표>` | `feature/stage1-requirements-analysis` |
-| 단계 안의 추가 작업 | `feature/stage<N>-<목표>-<세부>` | `feature/stage6-queries-aggregation` |
-| 릴리스 | `release/v<주>.<부>.<수>` | `release/v1.0.0` |
-| 긴급 수정 | `hotfix/<무엇을-고치는지>` | `hotfix/fix-fk-order-in-data-sql` |
-
-- `<목표>`는 영문 소문자 kebab-case, 2~4단어로 그 단계의 **목적**을 씁니다.
-- 단계 번호는 README의 "진행 단계" 표와 같습니다.
+- 형식: `feature/<목표>`. 단계 번호는 넣지 않습니다.
+- `<목표>`는 영문 소문자 kebab-case, 2~4단어로 그 작업의 **목적**을 씁니다.
+- 단계 안에서 작업을 나누면 끝에 세부 내용을 붙입니다: `feature/core-queries-aggregation`
 
 | 단계 | 브랜치 이름 |
 |---|---|
-| 0 | `feature/stage0-environment-setup` |
-| 1 | `feature/stage1-requirements-analysis` |
-| 2 | `feature/stage2-conceptual-design` |
-| 3 | `feature/stage3-logical-design` |
-| 4 | `feature/stage4-physical-schema` |
-| 5 | `feature/stage5-sample-data` |
-| 6 | `feature/stage6-core-queries` |
-| 7 | `feature/stage7-verification` |
-| 8 | `feature/stage8-report-erd` |
+| 0 | `feature/environment-setup` |
+| 1 | `feature/requirements-analysis` |
+| 2 | `feature/conceptual-design` |
+| 3 | `feature/logical-design` |
+| 4 | `feature/physical-schema` |
+| 5 | `feature/sample-data` |
+| 6 | `feature/core-queries` |
+| 7 | `feature/verification` |
+| 8 | `feature/report-erd` |
 
 ### 흐름
 
-1. `develop`에서 `feature/stage<N>-...`를 만든다.
-2. 작업을 커밋하고 `develop`으로 PR을 연다. 사용자가 검토 후 병합한다.
-3. 과제 제출 시점에 `release/v1.0.0`을 만들어 마무리하고 `main`에 병합, 태그 `v1.0.0`을 단다.
+1. 최신 `main`에서 `feature/<목표>`를 만든다.
+2. 작업을 커밋하고 `main`으로 PR을 연다. 사용자가 검토 후 병합한다.
+3. 병합한 feature 브랜치는 삭제한다.
